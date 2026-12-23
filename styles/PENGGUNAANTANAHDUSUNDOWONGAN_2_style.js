@@ -1,134 +1,55 @@
 var size = 0;
 var placement = 'point';
+
+var DOWONGAN_PALETTE = {
+    '[6] Permukiman': 'rgba(224,122,56,1.0)',
+    '[3] Pertanian': 'rgba(82,166,99,1.0)',
+    '[2] Padang': 'rgba(168,198,108,1.0)',
+    '[11] Ekonomi/Jasa': 'rgba(201,74,90,1.0)',
+    '[13] Fasilitas Umum / Sosial': 'rgba(124,92,191,1.0)',
+    '[8] Industri': 'rgba(92,111,130,1.0)',
+    '[5] Perairan Darat': 'rgba(47,148,201,1.0)',
+    '[4] Tanah Terbuka': 'rgba(216,185,121,1.0)',
+    '[10] Peternakan': 'rgba(142,107,79,1.0)',
+    '[7] Instalasi': 'rgba(51,65,85,1.0)',
+    'default': 'rgba(148,163,184,1.0)'
+};
+
 function categories_PENGGUNAANTANAHDUSUNDOWONGAN_2(feature, value, size, resolution, labelText,
                        labelFont, labelFill, bufferColor, bufferWidth,
                        placement, textAlign, offsetX, offsetY, overflow, repeat) {
     var valueStr = (value !== null && value !== undefined) ? value.toString() : 'default';
-    switch(valueStr) {
-        case '[10] Peternakan':
-            return [ new ol.style.Style({
-        stroke: new ol.style.Stroke({color: 'rgba(35,35,35,1.0)', lineDash: null, lineCap: 'butt', lineJoin: 'miter', width: 0.988}),fill: new ol.style.Fill({color: 'rgba(182,240,88,1.0)'}),
+    var fillColor = DOWONGAN_PALETTE[valueStr] || DOWONGAN_PALETTE['default'];
+    return [new ol.style.Style({
+        stroke: new ol.style.Stroke({
+            color: 'rgba(20,36,32,0.55)',
+            lineDash: null,
+            lineCap: 'butt',
+            lineJoin: 'round',
+            width: 0.9
+        }),
+        fill: new ol.style.Fill({ color: fillColor }),
         text: createTextStyle(feature, resolution, labelText, labelFont,
                               labelFill, placement, bufferColor,
                               bufferWidth, textAlign, offsetX, offsetY, overflow, repeat)
     })];
-			break;
+}
 
-        case '[11] Ekonomi/Jasa':
-            return [ new ol.style.Style({
-        stroke: new ol.style.Stroke({color: 'rgba(35,35,35,1.0)', lineDash: null, lineCap: 'butt', lineJoin: 'miter', width: 0.988}),fill: new ol.style.Fill({color: 'rgba(113,221,106,1.0)'}),
-        text: createTextStyle(feature, resolution, labelText, labelFont,
-                              labelFill, placement, bufferColor,
-                              bufferWidth, textAlign, offsetX, offsetY, overflow, repeat)
-    })];
-			break;
-
-        case '[13] Fasilitas Umum / Sosial':
-            return [ new ol.style.Style({
-        stroke: new ol.style.Stroke({color: 'rgba(35,35,35,1.0)', lineDash: null, lineCap: 'butt', lineJoin: 'miter', width: 0.988}),fill: new ol.style.Fill({color: 'rgba(143,34,202,1.0)'}),
-        text: createTextStyle(feature, resolution, labelText, labelFont,
-                              labelFill, placement, bufferColor,
-                              bufferWidth, textAlign, offsetX, offsetY, overflow, repeat)
-    })];
-			break;
-
-        case '[2] Padang':
-            return [ new ol.style.Style({
-        stroke: new ol.style.Stroke({color: 'rgba(35,35,35,1.0)', lineDash: null, lineCap: 'butt', lineJoin: 'miter', width: 0.988}),fill: new ol.style.Fill({color: 'rgba(91,78,203,1.0)'}),
-        text: createTextStyle(feature, resolution, labelText, labelFont,
-                              labelFill, placement, bufferColor,
-                              bufferWidth, textAlign, offsetX, offsetY, overflow, repeat)
-    })];
-			break;
-
-        case '[3] Pertanian':
-            return [ new ol.style.Style({
-        stroke: new ol.style.Stroke({color: 'rgba(35,35,35,1.0)', lineDash: null, lineCap: 'butt', lineJoin: 'miter', width: 0.988}),fill: new ol.style.Fill({color: 'rgba(89,238,158,1.0)'}),
-        text: createTextStyle(feature, resolution, labelText, labelFont,
-                              labelFill, placement, bufferColor,
-                              bufferWidth, textAlign, offsetX, offsetY, overflow, repeat)
-    })];
-			break;
-
-        case '[4] Tanah Terbuka':
-            return [ new ol.style.Style({
-        stroke: new ol.style.Stroke({color: 'rgba(35,35,35,1.0)', lineDash: null, lineCap: 'butt', lineJoin: 'miter', width: 0.988}),fill: new ol.style.Fill({color: 'rgba(217,202,125,1.0)'}),
-        text: createTextStyle(feature, resolution, labelText, labelFont,
-                              labelFill, placement, bufferColor,
-                              bufferWidth, textAlign, offsetX, offsetY, overflow, repeat)
-    })];
-			break;
-
-        case '[5] Perairan Darat':
-            return [ new ol.style.Style({
-        stroke: new ol.style.Stroke({color: 'rgba(35,35,35,1.0)', lineDash: null, lineCap: 'butt', lineJoin: 'miter', width: 0.988}),fill: new ol.style.Fill({color: 'rgba(210,68,184,1.0)'}),
-        text: createTextStyle(feature, resolution, labelText, labelFont,
-                              labelFill, placement, bufferColor,
-                              bufferWidth, textAlign, offsetX, offsetY, overflow, repeat)
-    })];
-			break;
-
-        case '[6] Permukiman':
-            return [ new ol.style.Style({
-        stroke: new ol.style.Stroke({color: 'rgba(35,35,35,1.0)', lineDash: null, lineCap: 'butt', lineJoin: 'miter', width: 0.988}),fill: new ol.style.Fill({color: 'rgba(208,65,101,1.0)'}),
-        text: createTextStyle(feature, resolution, labelText, labelFont,
-                              labelFill, placement, bufferColor,
-                              bufferWidth, textAlign, offsetX, offsetY, overflow, repeat)
-    })];
-			break;
-
-        case '[7] Instalasi':
-            return [ new ol.style.Style({
-        stroke: new ol.style.Stroke({color: 'rgba(35,35,35,1.0)', lineDash: null, lineCap: 'butt', lineJoin: 'miter', width: 0.988}),fill: new ol.style.Fill({color: 'rgba(33,123,233,1.0)'}),
-        text: createTextStyle(feature, resolution, labelText, labelFont,
-                              labelFill, placement, bufferColor,
-                              bufferWidth, textAlign, offsetX, offsetY, overflow, repeat)
-    })];
-			break;
-
-        case '[8] Industri':
-            return [ new ol.style.Style({
-        stroke: new ol.style.Stroke({color: 'rgba(35,35,35,1.0)', lineDash: null, lineCap: 'butt', lineJoin: 'miter', width: 0.988}),fill: new ol.style.Fill({color: 'rgba(91,214,216,1.0)'}),
-        text: createTextStyle(feature, resolution, labelText, labelFont,
-                              labelFill, placement, bufferColor,
-                              bufferWidth, textAlign, offsetX, offsetY, overflow, repeat)
-    })];
-			break;
-default:
-            return [ new ol.style.Style({
-        stroke: new ol.style.Stroke({color: 'rgba(35,35,35,1.0)', lineDash: null, lineCap: 'butt', lineJoin: 'miter', width: 0.988}),fill: new ol.style.Fill({color: 'rgba(229,123,78,1.0)'}),
-        text: createTextStyle(feature, resolution, labelText, labelFont,
-                              labelFill, placement, bufferColor,
-                              bufferWidth, textAlign, offsetX, offsetY, overflow, repeat)
-    })];
-			break;
-    }};
-
-var style_PENGGUNAANTANAHDUSUNDOWONGAN_2 = function(feature, resolution){
-    var context = {
-        feature: feature,
-        variables: {}
-    };
-    
-    var labelText = ""; 
+var style_PENGGUNAANTANAHDUSUNDOWONGAN_2 = function(feature, resolution) {
+    var labelText = "";
     var value = feature.get("Pengg_Umum");
-    var labelFont = "13.0px \'Open Sans\', sans-serif";
-    var labelFill = "#323232";
-    var bufferColor = "";
-    var bufferWidth = 0;
-    var textAlign = 'left';
-    var offsetX = 8;
-    var offsetY = 3;
+    var labelFont = "12px 'Plus Jakarta Sans', sans-serif";
+    var labelFill = "#142420";
+    var bufferColor = "#ffffff";
+    var bufferWidth = 3;
+    var textAlign = 'center';
+    var offsetX = 0;
+    var offsetY = 0;
     var overflow = false;
     var repeat = 0;
     var placement = 'point';
-    if ("" !== null) {
-        labelText = String("");
-    }
-    
-    var style = categories_PENGGUNAANTANAHDUSUNDOWONGAN_2(feature, value, size, resolution, labelText,
+
+    return categories_PENGGUNAANTANAHDUSUNDOWONGAN_2(feature, value, size, resolution, labelText,
                           labelFont, labelFill, bufferColor,
                           bufferWidth, placement, textAlign, offsetX, offsetY, overflow, repeat);
-
-    return style;
 };
